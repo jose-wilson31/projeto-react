@@ -9,21 +9,6 @@ export const Container = styled.div`
   padding: 20px;
   height: 100vh;
 `;
-export const TopBackground = styled.div`
-  background: linear-gradient(to right, #fe7e5d, #7f3841);
-  height: 30vh;
-  width: 90vw;
-  max-width: 800px;
-  border-radius: 30px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  img{
-    max-width: 100%;
-    max-height: 100%;
-  }
-`;
 export const Form = styled.form`
   display: flex;
   flex-direction: column;
@@ -53,26 +38,6 @@ export const InputLabel = styled.label`
   span{
     color: #ef4f45;
     font-weight: bold;
-  }
-`;
-export const Button = styled.button`
-  background-color: #fe7e5d;
-  color: #fff;
-  border: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
-  font-weight: bold;
-  border-radius: 10px;
-  padding: 12px 20px;
-  cursor: pointer;
-
-  &:hover {
-    background-color: #7f3841;
-  }
-  &:active {
-    background-color: #fe7e5d;
   }
 `;
 export const Title = styled.h1`

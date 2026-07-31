@@ -4,16 +4,16 @@ import api from "../../services/api";
 
 import {
   Container,
-  TopBackground,
   Form,
   ContainerInputs,
   Input,
-  Button,
   Title,
   InputLabel
 } from "./styles";
 
 import Users from "../../assets/users.png";
+import Button from "../../components/Button";
+import TopBackground from "../../components/Button/TopBackgroud";
 function Home() {
 
   const inputName = useRef();
@@ -88,11 +88,13 @@ function Home() {
           <Input type="email" placeholder="Email" ref={inputEmail} />
         </div>
 
-
-        <Button type="submit">Cadastrar</Button>
+        <Button type="submit" theme="primary">Cadastrar</Button>
 
       </Form>
 
+    <Button type="button" onClick={() => window.location.href = "/list-users"}>
+      Lista de Usuários
+    </Button>
 
     </Container >
 
