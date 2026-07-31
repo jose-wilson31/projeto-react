@@ -1,0 +1,49 @@
+import express from "express";
+import mongoose from "mongoose";
+import cors from "cors";
+import { User } from "./models/User.js";
+mongoose.connect("mongodb://localhost:27017/projeto-react")
+    .then(() => {
+        console.log("Conectado ao MongoDB");
+    })
+    .catch((error) => {
+        console.error("Erro ao conectar ao MongoDB:", error);
+    });
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+
+app.post("/users", async (req, res) => {
+
+    try {
+       
+        const users = await User.create({
+    
+                name: req.body.name,
+                age: req.body.age,
+                email: req.body.email
+            
+        });
+        res.status(201).json(users);
+    } catch (error) {
+        console.error("Error creating user:", error);
+        res.status(500).json({ error: "Internal server error" });
+    }
+});
+
+app.get("/users", async (req, res) => {
+
+    try {
+        const users = await User.find();
+        res.status(200).json(users);
+    } catch (error) {
+        console.error("Error fetching users:", error);
+        res.status(500).json({ error: "Internal server error" });
+    }
+});
+
+
+app.listen(3000, () => {
+    console.log("Servidor rodando na porta 3000");
+});
