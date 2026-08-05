@@ -2,18 +2,19 @@ import { useRef } from "react";
 
 import api from "../../services/api";
 
+import Users from "../../assets/users.png";
+import Button from "../../components/Button";
+import { Title } from "../../components/Button/Title/styles";
+import TopBackground from "../../components/Button/TopBackground";
+
 import {
   Container,
   Form,
   ContainerInputs,
   Input,
-  Title,
   InputLabel
 } from "./styles";
 
-import Users from "../../assets/users.png";
-import Button from "../../components/Button";
-import TopBackground from "../../components/Button/TopBackgroud";
 function Home() {
 
   const inputName = useRef();

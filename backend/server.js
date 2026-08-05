@@ -1,6 +1,7 @@
 import express from "express";
 import mongoose from "mongoose";
 import cors from "cors";
+import axios from "axios";
 import { User } from "./models/User.js";
 mongoose.connect("mongodb://localhost:27017/projeto-react")
     .then(() => {
@@ -22,9 +23,16 @@ app.post("/users", async (req, res) => {
     
                 name: req.body.name,
                 age: req.body.age,
-                email: req.body.email
+                email: req.body.email,
+                gender: req.body.gender
             
         });
+        const primeiroNome = req.body.name.split(" ")[0].toLowerCase();
+
+        const resposta = await axios.get
+        (`https://api.genderize.io?name=${primeiroNome}`);
+
+        const genero = resposta.data.gender || 'male';
         res.status(201).json(users);
     } catch (error) {
         console.error("Error creating user:", error);

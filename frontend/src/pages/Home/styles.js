@@ -40,10 +40,3 @@ export const InputLabel = styled.label`
     font-weight: bold;
   }
 `;
-export const Title = styled.h1`
-  color: #fff;
-  text-align: center;
-  font-size: 38px;
-  font-style: normal;
-  font-weight: 600;
-`;

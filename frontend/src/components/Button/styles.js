@@ -11,6 +11,7 @@ export const Button = styled.button`
   font-size: 16px;
   font-weight: bold;
   border-radius: 10px;
+  margin-top: 10px;
   padding: 12px 20px;
   cursor: pointer;
 

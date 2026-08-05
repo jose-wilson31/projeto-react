@@ -6,6 +6,9 @@ export const Background = styled.div`
   width: 90vw;
   max-width: 800px;
   border-radius: 30px;
+  padding: 20px;
+  margin-bottom: 20px;
+  margin-top: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
