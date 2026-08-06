@@ -4,6 +4,9 @@ import { Title } from "../../components/Button/Title/styles";
 import { useEffect, useState } from "react";
 import api from "../../services/api";
 import Users from "../../assets/users.png";
+import Trash from "../../assets/trash.svg";
+import MaleAvatar from "../../assets/male.png";
+import FemaleAvatar from "../../assets/female.png";
 import {
   Container, ContainerUsers,
   CardUsers, TrashIcon, Avatar
@@ -23,7 +26,7 @@ function ListUsers() {
       try {
         const response = await api.get("/users");
         const data = response.data;
-
+console.log(response.data);
         setUsers(data);
 
       } catch (error) {
@@ -33,6 +36,17 @@ function ListUsers() {
     fetchUsers();
   }, []);
 
+  async function deleteUser(userId) {
+    try {
+      await api.delete(`/users/${userId}`);
+      setUsers((prevUsers) => prevUsers.filter((user) => user._id !== userId));
+    } catch (error) {
+      console.error("Erro ao deletar usuário:", error);
+    }
+  }
+
+  const avatar = (user) =>
+    user.gender === "female" ? FemaleAvatar : MaleAvatar;
 
   return (
     <Container>
@@ -47,12 +61,11 @@ function ListUsers() {
 
       <ContainerUsers>
         {users.map((user) => (
-          <CardUsers key={user.id}>
+          <CardUsers key={`${user._id}`}>
             <Avatar>
               <img
-                src={`https://api.dicebear.com/9.x/avataaars/svg?seed=
-                  ${user.email}&gender=${user.gender || "male"}`}
-                alt={user.name}
+                src={avatar(user)}
+                alt={`user.${user.name}`}
               />
             </Avatar>
             <div>
@@ -61,8 +74,8 @@ function ListUsers() {
               <p>{user.email}</p>
             </div>
 
-            <TrashIcon>
-              <img src={"../../src/assets/trash.svg"} alt="" />
+            <TrashIcon onClick={() => deleteUser(user._id)}>
+              <img src={Trash} alt="Excluir" />
             </TrashIcon>
           </CardUsers>
         ))}
